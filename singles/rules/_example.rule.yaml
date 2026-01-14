@@ -1,0 +1,19 @@
+# Example rule - delete this file and add your own!
+id: "example-cookie-banner"
+type: wildcard
+pattern: "https://example.com/*"
+description: "Hide cookie consent banner on example.com"
+author: "community"
+tags:
+  - cookies
+  - privacy
+  - example
+css: |
+  .cookie-banner,
+  .cookie-consent,
+  #cookie-notice {
+    display: none !important;
+  }
+js: |
+  // Remove cookie popup if it exists
+  document.querySelector('.cookie-popup')?.remove();

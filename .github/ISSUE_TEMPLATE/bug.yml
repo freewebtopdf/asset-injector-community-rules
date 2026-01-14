@@ -1,0 +1,25 @@
+name: Bug Report
+description: Report an issue with a community rule
+labels: ["bug"]
+body:
+  - type: input
+    id: rule
+    attributes:
+      label: Rule ID or File
+      placeholder: "e.g., medium-paywall or medium-paywall.rule.yaml"
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: URL where it fails
+      placeholder: "https://..."
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What's wrong?
+      placeholder: "The rule doesn't hide the element / breaks the page / etc."
+    validations:
+      required: true

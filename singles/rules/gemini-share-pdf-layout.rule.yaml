@@ -1,0 +1,73 @@
+id: 3cd79479-cb5d-4272-85bb-0431c2f95e70
+type: wildcard
+pattern: https://gemini.google.com/share/*
+js: |-
+    (function () {
+
+      // 1. Fix the Overlap (Targeting the Artifact Container)
+      // We use 80px to be absolutely safe against overlaps
+      document.querySelectorAll('.immersive-artifact-container').forEach(container => {
+          container.style.setProperty('margin-top', '80px', 'important');
+          container.style.setProperty('margin-bottom', '80px', 'important');
+
+          // Force it to respect the margin (sometimes flex children ignore margins)
+          container.style.setProperty('display', 'block', 'important');
+          container.style.setProperty('position', 'relative', 'important');
+      });
+
+      document.querySelectorAll('pre').forEach(preTag => {
+          // 1. Use 'pre-wrap' to PRESERVE indentation but wrap long lines
+          preTag.style.setProperty('white-space', 'pre-wrap', 'important');
+
+          // 2. Add margin to the CONTAINER (pre), not the inner code
+          // This pushes the whole gray box down, preventing it from covering text above
+          preTag.style.setProperty('margin-top', '30px', 'important');
+          preTag.style.setProperty('margin-bottom', '30px', 'important');
+      });
+
+      // await new Promise(resolve => setTimeout(resolve, 1000));
+
+      // 1. Find the element with the largest scrollable content
+      const allElements = document.querySelectorAll('*');
+      let maxScrollHeight = 0;
+      let scrollContainer = null;
+
+      for (const el of allElements) {
+        // We look for elements where content is taller than the visible area
+        if (el.scrollHeight > el.clientHeight) {
+          if (el.scrollHeight > maxScrollHeight) {
+            maxScrollHeight = el.scrollHeight;
+            scrollContainer = el;
+          }
+        }
+      }
+
+      if (!scrollContainer) {
+        console.warn("No scrollable container found. The page might use body scrolling already.");
+        return;
+      }
+
+      console.log("Found scroll container:", scrollContainer);
+
+      // 2. Iterate up the DOM tree from the container to the body
+      // Setting ALL ancestors to auto height ensures the container can expand fully
+      let currentEl = scrollContainer;
+      while (currentEl) {
+        currentEl.style.setProperty('height', 'auto', 'important');
+        currentEl.style.setProperty('max-height', 'none', 'important');
+        currentEl.style.setProperty('overflow', 'visible', 'important');
+
+        // Move to parent
+        currentEl = currentEl.parentElement;
+      }
+
+      // 3. Explicitly ensure HTML and BODY are unconstrained
+      document.documentElement.style.setProperty('height', 'auto', 'important');
+      document.documentElement.style.setProperty('overflow', 'visible', 'important');
+      document.body.style.setProperty('height', 'auto', 'important');
+      document.body.style.setProperty('overflow', 'visible', 'important');
+
+      console.log("Page expanded to full height: " + maxScrollHeight + "px");
+    })();
+created_at: 2026-01-13T00:25:50.865008095-06:00
+updated_at: 2026-01-13T00:25:50.865008095-06:00

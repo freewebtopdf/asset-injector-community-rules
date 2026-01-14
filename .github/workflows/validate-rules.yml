@@ -1,0 +1,53 @@
+name: Validate Rules
+
+on:
+  pull_request:
+    paths: ['singles/rules/**']
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install js-yaml
+
+      - name: Validate rule files
+        run: |
+          node -e "
+          const fs = require('fs');
+          const yaml = require('js-yaml');
+          const path = require('path');
+
+          const rulesDir = 'singles/rules';
+          const files = fs.readdirSync(rulesDir).filter(f => f.endsWith('.rule.yaml') && !f.startsWith('_'));
+          let errors = [];
+
+          for (const file of files) {
+            try {
+              const content = fs.readFileSync(path.join(rulesDir, file), 'utf8');
+              const rule = yaml.load(content);
+
+              if (!rule.id) errors.push(file + ': missing id');
+              if (!rule.pattern) errors.push(file + ': missing pattern');
+              if (!rule.type || !['exact','wildcard','regex'].includes(rule.type)) {
+                errors.push(file + ': invalid type (must be exact, wildcard, or regex)');
+              }
+              if (!rule.css && !rule.js) errors.push(file + ': must have css or js');
+            } catch (e) {
+              errors.push(file + ': ' + e.message);
+            }
+          }
+
+          if (errors.length) {
+            console.error('Validation errors:');
+            errors.forEach(e => console.error('  - ' + e));
+            process.exit(1);
+          }
+          console.log('All ' + files.length + ' rules valid');
+          "

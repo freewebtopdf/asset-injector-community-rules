@@ -1,0 +1,12 @@
+id: c99a8a18-44aa-482c-9558-268b18115456
+type: wildcard
+pattern: https://*.substack.com/p/*
+js: |-
+    (function () {
+      let subscribeModal = $('[aria-label="Subscribe modal"]');
+      let nextSiblingDiv = subscribeModal.nextElementSibling;
+      subscribeModal.style.display = 'none';
+      nextSiblingDiv.style.display = 'none';
+    })();
+created_at: 2026-01-13T18:01:35.566538881-06:00
+updated_at: 2026-01-13T18:01:35.566538881-06:00
