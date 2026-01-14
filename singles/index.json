@@ -1,6 +1,27 @@
 {
   "version": "1.0.0",
-  "updated_at": "2026-01-13T00:00:00Z",
-  "count": 0,
-  "rules": []
+  "updated_at": "2026-01-14T00:59:58.759Z",
+  "count": 2,
+  "rules": [
+    {
+      "id": "3cd79479-cb5d-4272-85bb-0431c2f95e70",
+      "pattern": "https://gemini.google.com/share/*",
+      "type": "wildcard",
+      "description": "",
+      "author": "",
+      "tags": [],
+      "file": "gemini-share-pdf-layout.rule.yaml",
+      "hash": "d4acac235a7fd62a11dc782a63000f848cb94dbcd95a7101fb0b083f641c42f4"
+    },
+    {
+      "id": "c99a8a18-44aa-482c-9558-268b18115456",
+      "pattern": "https://*.substack.com/p/*",
+      "type": "wildcard",
+      "description": "",
+      "author": "",
+      "tags": [],
+      "file": "substack-subscribe-modal.rule.yaml",
+      "hash": "3c772d711cc5b3a907827156bbd57d47a43f065ee1437830bd23e4e3d87c3912"
+    }
+  ]
 }
